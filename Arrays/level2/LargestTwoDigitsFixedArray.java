@@ -1,0 +1,57 @@
+package com.capgemini.training.arrays.level2;
+
+import java.util.Scanner;
+
+/**
+ * Stores up to 10 digits of a number in an array and finds the largest and second largest digits.
+ */
+public class LargestTwoDigitsFixedArray {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Take input and validate non-negative number
+        System.out.print("Enter a non-negative integer: ");
+        long number = input.nextLong();
+
+        if (number < 0) {
+            System.err.println("Invalid input. Number must be non-negative.");
+            input.close();
+            System.exit(0);
+        }
+
+        int maxDigit = 10;
+        int[] digits = new int[maxDigit];
+        int index = 0;
+
+        // Extract digits up to maxDigit capacity
+        if (number == 0) {
+            digits[index++] = 0;
+        } else {
+            while (number != 0) {
+                if (index == maxDigit) {
+                    break;
+                }
+                digits[index] = (int) (number % 10);
+                number /= 10;
+                index++;
+            }
+        }
+
+        int largest = 0;
+        int secondLargest = 0;
+
+        // Find largest and second largest digits
+        for (int i = 0; i < index; i++) {
+            if (digits[i] > largest) {
+                secondLargest = largest;
+                largest = digits[i];
+            } else if (digits[i] > secondLargest && digits[i] != largest) {
+                secondLargest = digits[i];
+            }
+        }
+
+        System.out.println("Largest digit: " + largest);
+        System.out.println("Second largest digit: " + secondLargest);
+        input.close();
+    }
+}
